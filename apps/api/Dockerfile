@@ -31,7 +31,7 @@ ARG IMAGE_BACKEND
 RUN if [ "$IMAGE_BACKEND" = "vips" ]; then       apk --no-cache add vips-dev build-base pkgconfig &&       CGO_ENABLED=1 GOOS=linux go build -tags vips -o /app/server ./cmd/server ;     else       CGO_ENABLED=0 GOOS=linux go build -o /app/server ./cmd/server ;     fi
 
 # Run stage
-FROM alpine:3.24
+FROM alpine:3.25
 ARG IMAGE_BACKEND
 
 RUN apk --no-cache add ca-certificates tzdata
